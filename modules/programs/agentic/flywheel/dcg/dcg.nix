@@ -16,11 +16,12 @@
         cargoHash = "sha256-S++mnJFaNhnRuMxXi7k8ILQ2i2p+nUHWl1e2B8VsDq0=";
 
         # All pattern packs are compiled into the binary; no build-time
-        # downloads. rusqlite (bundled sqlite) and the tree-sitter grammars
-        # behind ast-grep-language need a C compiler, already in stdenv; the
+        # downloads. rustPlatform requires system SQLite for rusqlite.
+        # The tree-sitter grammars need a C compiler, already in stdenv; the
         # unified Apple SDK sysroot (Security/CoreFoundation) is already on
         # darwin stdenv's default search path.
-        buildInputs = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+        nativeBuildInputs = [ pkgs.pkg-config ];
+        buildInputs = [ pkgs.sqlite ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
           pkgs.libiconv
         ];
 
