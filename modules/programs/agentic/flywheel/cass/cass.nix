@@ -88,11 +88,17 @@
           "cass"
         ];
 
-        # openssl crate is pulled in with the "vendored" feature, which
-        # compiles OpenSSL from source and needs perl for its Configure step.
-        nativeBuildInputs = [ pkgs.perl ];
+        # rustPlatform requires system copies of the vendored native libraries.
+        nativeBuildInputs = [ pkgs.pkg-config ];
 
-        buildInputs = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
+        buildInputs = [
+          pkgs.libssh2
+          pkgs.oniguruma
+          pkgs.openssl
+          pkgs.sqlite
+          pkgs.zlib
+          pkgs.zstd
+        ] ++ lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
           pkgs.libiconv
         ];
 
