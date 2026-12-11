@@ -6,6 +6,7 @@
       imports = with self.modules.homeManager; [
         determinate
         ghostty
+        warp
         tmux
         onepassword
         fonts-pragmata-pro

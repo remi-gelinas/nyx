@@ -14,7 +14,8 @@
       })
 
       (lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
-        home.packages = [ pkgs.floorp-bin ];
+        # 26.11 removed floorp-bin; the existing unstable pin still provides it.
+        home.packages = [ pkgs.unstable.floorp-bin ];
 
         # copyApps places Floorp.app under "Home Manager Apps", and copying it
         # out of the nix store invalidates the bundle's code-signing seal, so we

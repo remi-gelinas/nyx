@@ -1,7 +1,12 @@
 { ... }:
 {
   flake.modules.homeManager.opencode =
-    { config, pkgs, lib, ... }:
+    {
+      config,
+      pkgs,
+      lib,
+      ...
+    }:
     {
       programs.opencode = {
         enable = true;

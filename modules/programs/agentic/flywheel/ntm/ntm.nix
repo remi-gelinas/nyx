@@ -87,7 +87,9 @@
                 *) fail "no bead route for $spec; configured workers: "${lib.escapeShellArg (lib.concatStringsSep ", " workerModels)} ;;
               esac
             done
-            if [[ ''${#workers[@]} == 0 ]]; then workers=(${lib.escapeShellArgs (map (model: "--oc=1:${model}") workerModels)}); fi
+            if [[ ''${#workers[@]} == 0 ]]; then workers=(${
+              lib.escapeShellArgs (map (model: "--oc=1:${model}") workerModels)
+            }); fi
             ;;
           spawn) ;;
           *) fail "unknown action: $action" ;;
@@ -145,7 +147,8 @@
             agent_type = "opencode";
             model = "openrouter/anthropic/claude-opus-5.5";
           }
-        ] ++ lib.mapAttrsToList (tier: model: {
+        ]
+        ++ lib.mapAttrsToList (tier: model: {
           name = "tier-${tier}";
           description = "Claims ${tier} beads";
           agent_type = "opencode";
