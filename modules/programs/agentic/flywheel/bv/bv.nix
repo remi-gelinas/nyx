@@ -12,6 +12,17 @@
         inherit (sources.bv) version src vendorHash;
 
         subPackages = [ "cmd/bv" ];
+        nativeCheckInputs = [ pkgs.gitMinimal ];
+
+        # Wall-clock fixtures must not inherit Nix's reproducible-build epoch.
+        # Tests for pinned clocks set SOURCE_DATE_EPOCH themselves.
+        preCheck = ''
+          savedSourceDateEpoch="$SOURCE_DATE_EPOCH"
+          unset SOURCE_DATE_EPOCH
+        '';
+        postCheck = ''
+          export SOURCE_DATE_EPOCH="$savedSourceDateEpoch"
+        '';
 
         ldflags = [
           "-s"
