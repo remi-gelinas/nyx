@@ -7,6 +7,10 @@
           "${config.home.homeDirectory}/.warp"
         else
           "${config.xdg.dataHome}/warp-terminal";
+      theme.custom = {
+        name = "Nord";
+        path = "${dataDir}/themes/nord.yaml";
+      };
     in
     {
       programs.warp-terminal = {
@@ -42,10 +46,12 @@
         };
 
         settings.appearance.themes = {
+          inherit theme;
           system_theme = false;
-          theme.custom = {
-            name = "Nord";
-            path = "${dataDir}/themes/nord.yaml";
+          # Cloud sync can restore follow-system mode independently of the theme.
+          selected_system_themes = {
+            dark = theme;
+            light = theme;
           };
         };
       };
