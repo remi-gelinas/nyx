@@ -5,6 +5,7 @@
       nord-ghostty
       nord-opencode
       nord-omp
+      nord-warp
     ];
   };
 }
